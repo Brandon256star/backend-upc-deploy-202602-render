@@ -60,6 +60,7 @@ public class SecurityConfig   {
         					.requestMatchers("/url/proveedor/**").permitAll()
         					.requestMatchers("/url/ordenCompra/**").permitAll()
         					.requestMatchers("/url/stockAlmacen/**").permitAll()
+        					.requestMatchers("/api/util/**").permitAll()
         .anyRequest()
         .authenticated());
         
