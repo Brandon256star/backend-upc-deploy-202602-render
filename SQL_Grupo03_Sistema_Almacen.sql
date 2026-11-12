@@ -26,11 +26,17 @@ DROP TABLE IF EXISTS `almacen`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `almacen` (
   `idAlmacen` int NOT NULL AUTO_INCREMENT,
+  `idUbicacionAlmacen` int NOT NULL,
+  `idTipoAlmacen` int NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `ubicacion` text,
   `capacidadM3` decimal(10,2) DEFAULT NULL,
   `estado` varchar(45) DEFAULT '1',
-  PRIMARY KEY (`idAlmacen`)
+  PRIMARY KEY (`idAlmacen`),
+  KEY `idUbicacionAlmacen` (`idUbicacionAlmacen`),
+  KEY `idTipoAlmacen` (`idTipoAlmacen`),
+  CONSTRAINT `almacen_ibfk_1` FOREIGN KEY (`idUbicacionAlmacen`) REFERENCES `datacatalogo` (`idDataCatalogo`),
+  CONSTRAINT `almacen_ibfk_2` FOREIGN KEY (`idTipoAlmacen`) REFERENCES `datacatalogo` (`idDataCatalogo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -40,7 +46,7 @@ CREATE TABLE `almacen` (
 
 LOCK TABLES `almacen` WRITE;
 /*!40000 ALTER TABLE `almacen` DISABLE KEYS */;
-INSERT INTO `almacen` VALUES (1,'Almacén Central - Lima','Av. Central 123 - Ate',1500.00,'1'),(2,'Almacén Norte - Callao','Av. Gambetta 456',2000.00,'1'),(3,'Almacén Sur - Lurin','Km 25 Panamericana Sur',3000.00,'1'),(4,'Almacén Repuestos','Calle Los Talleres 89',500.00,'1'),(5,'Almacén Secundario','Av. Argentina 999',800.00,'1');
+INSERT INTO `almacen` VALUES (1,10,13,'Almacén Central - Lima','Av. Central 123 - Ate',1500.00,'1'),(2,11,14,'Almacén Norte - Callao','Av. Gambetta 456',2000.00,'1'),(3,12,14,'Almacén Sur - Lurin','Km 25 Panamericana Sur',3000.00,'1'),(4,10,15,'Almacén Repuestos','Calle Los Talleres 89',500.00,'1'),(5,10,14,'Almacén Secundario','Av. Argentina 999',800.00,'1');
 /*!40000 ALTER TABLE `almacen` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -56,7 +62,7 @@ CREATE TABLE `catalogo` (
   `descripcion` text,
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -65,7 +71,7 @@ CREATE TABLE `catalogo` (
 
 LOCK TABLES `catalogo` WRITE;
 /*!40000 ALTER TABLE `catalogo` DISABLE KEYS */;
-INSERT INTO `catalogo` VALUES (1,'Categoría Producto','1'),(2,'Tipo Movimiento','1'),(3,'Unidad Medida','1'),(4,'Estado Orden','1'),(5,'Ubicación Almacén','1');
+INSERT INTO `catalogo` VALUES (1,'Categoría Producto','1'),(2,'Tipo Movimiento','1'),(3,'Unidad Medida','1'),(4,'Estado Orden','1'),(5,'Ubicación Almacén','1'),(6,'Tipo Almacén','1'),(7,'Tipo Proveedor','1'),(8,'Condición de Pago','1');
 /*!40000 ALTER TABLE `catalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -84,7 +90,7 @@ CREATE TABLE `datacatalogo` (
   PRIMARY KEY (`idDataCatalogo`),
   KEY `idCatalogo` (`idCatalogo`),
   CONSTRAINT `datacatalogo_ibfk_1` FOREIGN KEY (`idCatalogo`) REFERENCES `catalogo` (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -93,7 +99,7 @@ CREATE TABLE `datacatalogo` (
 
 LOCK TABLES `datacatalogo` WRITE;
 /*!40000 ALTER TABLE `datacatalogo` DISABLE KEYS */;
-INSERT INTO `datacatalogo` VALUES (1,'Electrónica','1',1),(2,'Oficina','1',1),(3,'Entrada por Compra','1',2),(4,'Salida por Venta','1',2),(5,'Transferencia','1',2),(6,'Unidad','1',3),(7,'Caja','1',3),(8,'Completado','1',4),(9,'Pendiente','1',4);
+INSERT INTO `datacatalogo` VALUES (1,'Electrónica','1',1),(2,'Oficina','1',1),(3,'Entrada por Compra','1',2),(4,'Salida por Venta','1',2),(5,'Transferencia','1',2),(6,'Unidad','1',3),(7,'Caja','1',3),(8,'Completado','1',4),(9,'Pendiente','1',4),(10,'Lima','1',5),(11,'Callao','1',5),(12,'Lurín','1',5),(13,'Central','1',6),(14,'Regional','1',6),(15,'Repuestos','1',6),(16,'Distribuidor','1',7),(17,'Importador','1',7),(18,'Fabricante','1',7),(19,'Contado','1',8),(20,'Crédito 30 días','1',8);
 /*!40000 ALTER TABLE `datacatalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -191,6 +197,42 @@ INSERT INTO `opcion` VALUES (1,'Gestión Usuarios','1','crudUsuario','1'),(2,'Pr
 UNLOCK TABLES;
 
 --
+-- Table structure for table `orden_compra`
+--
+
+DROP TABLE IF EXISTS `orden_compra`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `orden_compra` (
+  `idOrdenCompra` int NOT NULL AUTO_INCREMENT,
+  `idAlmacen` int NOT NULL,
+  `idProveedor` int NOT NULL,
+  `idEstadoOrden` int NOT NULL,
+  `fechaOrden` datetime DEFAULT CURRENT_TIMESTAMP,
+  `montoTotal` decimal(10,2) DEFAULT '0.00',
+  `observacion` text,
+  `estado` varchar(45) DEFAULT '1',
+  PRIMARY KEY (`idOrdenCompra`),
+  KEY `idAlmacen` (`idAlmacen`),
+  KEY `idProveedor` (`idProveedor`),
+  KEY `idEstadoOrden` (`idEstadoOrden`),
+  CONSTRAINT `orden_compra_ibfk_1` FOREIGN KEY (`idAlmacen`) REFERENCES `almacen` (`idAlmacen`),
+  CONSTRAINT `orden_compra_ibfk_2` FOREIGN KEY (`idProveedor`) REFERENCES `proveedor` (`idProveedor`),
+  CONSTRAINT `orden_compra_ibfk_3` FOREIGN KEY (`idEstadoOrden`) REFERENCES `datacatalogo` (`idDataCatalogo`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `orden_compra`
+--
+
+LOCK TABLES `orden_compra` WRITE;
+/*!40000 ALTER TABLE `orden_compra` DISABLE KEYS */;
+INSERT INTO `orden_compra` VALUES (1,1,1,8,'2026-03-05 09:00:00',32000.00,'Compra de laptops para stock inicial','1'),(2,1,2,8,'2026-03-06 10:30:00',17000.00,'Compra de monitores','1'),(3,2,3,9,'2026-03-08 11:00:00',6000.00,'Reposición de papel bond','1'),(4,1,4,8,'2026-03-09 15:00:00',9000.00,'Compra de teclados mecánicos','1'),(5,3,5,9,'2026-03-10 16:45:00',6750.00,'Compra de sillas ergonómicas','1');
+/*!40000 ALTER TABLE `orden_compra` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `producto`
 --
 
@@ -233,11 +275,17 @@ DROP TABLE IF EXISTS `proveedor`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `proveedor` (
   `idProveedor` int NOT NULL AUTO_INCREMENT,
+  `idTipoProveedor` int NOT NULL,
+  `idCondicionPago` int NOT NULL,
   `ruc` varchar(11) NOT NULL,
   `razonSocial` varchar(150) NOT NULL,
   `telefono` varchar(20) DEFAULT NULL,
   `estado` varchar(45) DEFAULT '1',
-  PRIMARY KEY (`idProveedor`)
+  PRIMARY KEY (`idProveedor`),
+  KEY `idTipoProveedor` (`idTipoProveedor`),
+  KEY `idCondicionPago` (`idCondicionPago`),
+  CONSTRAINT `proveedor_ibfk_1` FOREIGN KEY (`idTipoProveedor`) REFERENCES `datacatalogo` (`idDataCatalogo`),
+  CONSTRAINT `proveedor_ibfk_2` FOREIGN KEY (`idCondicionPago`) REFERENCES `datacatalogo` (`idDataCatalogo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -247,7 +295,7 @@ CREATE TABLE `proveedor` (
 
 LOCK TABLES `proveedor` WRITE;
 /*!40000 ALTER TABLE `proveedor` DISABLE KEYS */;
-INSERT INTO `proveedor` VALUES (1,'20100011111','Tech Supplies SAC','014589632','1'),(2,'20200022222','Logística Global EIRL','017896541','1'),(3,'20300033333','Distribuidora Peruana SA','012365478','1'),(4,'20400044444','Laptops y Mas SRL','019874563','1'),(5,'20500055555','Importaciones Express','013216549','1');
+INSERT INTO `proveedor` VALUES (1,16,20,'20100011111','Tech Supplies SAC','014589632','1'),(2,16,19,'20200022222','Logística Global EIRL','017896541','1'),(3,16,20,'20300033333','Distribuidora Peruana SA','012365478','1'),(4,16,19,'20400044444','Laptops y Mas SRL','019874563','1'),(5,17,19,'20500055555','Importaciones Express','013216549','1');
 /*!40000 ALTER TABLE `proveedor` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -301,6 +349,39 @@ LOCK TABLES `rol_has_opcion` WRITE;
 /*!40000 ALTER TABLE `rol_has_opcion` DISABLE KEYS */;
 INSERT INTO `rol_has_opcion` VALUES (1,1),(1,2),(2,3),(2,4),(4,5);
 /*!40000 ALTER TABLE `rol_has_opcion` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `stock_almacen`
+--
+
+DROP TABLE IF EXISTS `stock_almacen`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `stock_almacen` (
+  `idStock` int NOT NULL AUTO_INCREMENT,
+  `idAlmacen` int NOT NULL,
+  `idProducto` int NOT NULL,
+  `cantidad` int NOT NULL DEFAULT '0',
+  `stockMinimo` int DEFAULT '0',
+  `estado` varchar(45) DEFAULT '1',
+  PRIMARY KEY (`idStock`),
+  UNIQUE KEY `almacen_producto_UNIQUE` (`idAlmacen`,`idProducto`),
+  KEY `idAlmacen` (`idAlmacen`),
+  KEY `idProducto` (`idProducto`),
+  CONSTRAINT `stock_almacen_ibfk_1` FOREIGN KEY (`idAlmacen`) REFERENCES `almacen` (`idAlmacen`),
+  CONSTRAINT `stock_almacen_ibfk_2` FOREIGN KEY (`idProducto`) REFERENCES `producto` (`idProducto`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `stock_almacen`
+--
+
+LOCK TABLES `stock_almacen` WRITE;
+/*!40000 ALTER TABLE `stock_almacen` DISABLE KEYS */;
+INSERT INTO `stock_almacen` VALUES (1,1,1,15,5,'1'),(2,2,1,10,3,'1'),(3,1,2,25,10,'1'),(4,3,2,15,5,'1'),(5,2,3,60,20,'1'),(6,3,3,40,20,'1'),(7,1,4,60,10,'1'),(8,5,5,15,5,'1');
+/*!40000 ALTER TABLE `stock_almacen` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -369,4 +450,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-16 11:44:34
+-- Dump completed on 2026-11-12  0:00:14
