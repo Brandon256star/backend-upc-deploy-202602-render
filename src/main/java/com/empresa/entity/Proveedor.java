@@ -1,5 +1,8 @@
 package com.empresa.entity;
 
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,6 +17,16 @@ public class Proveedor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idProveedor")
     private Integer idProveedor;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idTipoProveedor", nullable = false)
+    private DataCatalogo tipoProveedor;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idCondicionPago", nullable = false)
+    private DataCatalogo condicionPago;
 
     @Column(name = "ruc", nullable = false, length = 11)
     private String ruc;

@@ -1,8 +1,11 @@
 package com.empresa.entity;
 
+import java.math.BigDecimal;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
-import java.math.BigDecimal;
 
 @Data
 @NoArgsConstructor
@@ -15,6 +18,16 @@ public class Almacen {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idAlmacen")
     private Integer idAlmacen;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idUbicacionAlmacen", nullable = false)
+    private DataCatalogo ubicacionAlmacen;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idTipoAlmacen", nullable = false)
+    private DataCatalogo tipoAlmacen;
 
     @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;

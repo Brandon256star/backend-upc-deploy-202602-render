@@ -53,7 +53,13 @@ public class SecurityConfig   {
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(
         		auth -> auth.requestMatchers("/api/auth/**").permitAll()
-        					.requestMatchers("/api/revistas/**").permitAll()
+        					.requestMatchers("/api/dataCatalogo/**").permitAll()
+        					.requestMatchers("/api/usuario/**").permitAll()
+        					.requestMatchers("/url/almacen/**").permitAll()
+        					.requestMatchers("/url/producto/**").permitAll()
+        					.requestMatchers("/url/proveedor/**").permitAll()
+        					.requestMatchers("/url/ordenCompra/**").permitAll()
+        					.requestMatchers("/url/stockAlmacen/**").permitAll()
         .anyRequest()
         .authenticated());
         
