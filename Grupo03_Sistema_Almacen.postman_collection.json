@@ -1,0 +1,742 @@
+{
+  "info": {
+    "name": "Grupo03 - Sistema Almacen - Pruebas de alumnos",
+    "description": "Pruebas de los endpoints de registro asignados a cada alumno y de los combos de /api/util. No requiere token. Ejecutar con el backend levantado en baseUrl.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Alumno 1 - Almacen (N04194725 - Bejar Huamanttupa Jhon)",
+      "item": [
+        {
+          "name": "Combo ubicacionAlmacen - listaUbicacionDeAlmacen",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaUbicacionDeAlmacen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaUbicacionDeAlmacen"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idUbicacionAlmacen`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idUbicacionAlmacen', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo tipoAlmacen - listaTipoDeAlmacen",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaTipoDeAlmacen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaTipoDeAlmacen"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idTipoAlmacen`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idTipoAlmacen', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/almacen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "almacen"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ubicacionAlmacen\": { \"idDataCatalogo\": {{idUbicacionAlmacen}} },\n  \"tipoAlmacen\": { \"idDataCatalogo\": {{idTipoAlmacen}} },\n  \"nombre\": \"Almacen de prueba Postman\",\n  \"ubicacion\": \"Av. Prueba 123\",\n  \"capacidadM3\": 1200.50,\n  \"estado\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idAlmacen', function () { pm.expect(r.idAlmacen).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idAlmacenCreado', r.idAlmacen);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 2 - Producto (N04018938 - Tello Flores Yvan Jesus)",
+      "item": [
+        {
+          "name": "Combo categoria - listaCategoriaDeProducto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaCategoriaDeProducto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaCategoriaDeProducto"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idCategoria`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idCategoria', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo unidadMedida - listaUnidadDeMedida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaUnidadDeMedida",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaUnidadDeMedida"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idUnidadMedida`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idUnidadMedida', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/producto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "producto"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoria\": { \"idDataCatalogo\": {{idCategoria}} },\n  \"unidadMedida\": { \"idDataCatalogo\": {{idUnidadMedida}} },\n  \"codigo\": \"PROD-099\",\n  \"nombre\": \"Producto de prueba Postman\",\n  \"precioUnitario\": 150.00,\n  \"stockActual\": 10,\n  \"estado\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idProducto', function () { pm.expect(r.idProducto).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idProductoCreado', r.idProducto);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 3 - Proveedor (N04442322 - Salvador Huamani Eduardo Fabian)",
+      "item": [
+        {
+          "name": "Combo tipoProveedor - listaTipoDeProveedor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaTipoDeProveedor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaTipoDeProveedor"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idTipoProveedor`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idTipoProveedor', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo condicionPago - listaCondicionDePago",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaCondicionDePago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaCondicionDePago"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idCondicionPago`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idCondicionPago', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/proveedor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "proveedor"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoProveedor\": { \"idDataCatalogo\": {{idTipoProveedor}} },\n  \"condicionPago\": { \"idDataCatalogo\": {{idCondicionPago}} },\n  \"ruc\": \"20600066666\",\n  \"razonSocial\": \"Proveedor de Prueba SAC\",\n  \"telefono\": \"014567890\",\n  \"estado\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idProveedor', function () { pm.expect(r.idProveedor).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idProveedorCreado', r.idProveedor);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 4 - OrdenCompra (N04371373 - Castillo Sotelo Fernando Alonso)",
+      "item": [
+        {
+          "name": "Combo almacen - listaAlmacenes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaAlmacenes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaAlmacenes"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idAlmacen`. Texto: `nombre`. Guarda el primer elemento en la variable `idAlmacen`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idAlmacen', lista[0].idAlmacen); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo proveedor - listaProveedores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaProveedores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaProveedores"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idProveedor`. Texto: `razonSocial`. Guarda el primer elemento en la variable `idProveedor`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idProveedor', lista[0].idProveedor); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo estadoOrden - listaEstadoDeOrden",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaEstadoDeOrden",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaEstadoDeOrden"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idEstadoOrden`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idEstadoOrden', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/ordenCompra",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "ordenCompra"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"almacen\": { \"idAlmacen\": {{idAlmacen}} },\n  \"proveedor\": { \"idProveedor\": {{idProveedor}} },\n  \"estadoOrden\": { \"idDataCatalogo\": {{idEstadoOrden}} },\n  \"fechaOrden\": \"2026-12-01T10:00:00\",\n  \"montoTotal\": 5000.00,\n  \"observacion\": \"Orden de prueba Postman\",\n  \"estado\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idOrdenCompra', function () { pm.expect(r.idOrdenCompra).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idOrdenCompraCreada', r.idOrdenCompra);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 5 - StockAlmacen (N01487438 - Mejia Zarate Brandon Ernesto)",
+      "item": [
+        {
+          "name": "Combo almacen - listaAlmacenes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaAlmacenes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaAlmacenes"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idAlmacen`. Texto: `nombre`. Guarda todos los ids en la variable `almacenIds`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "pm.collectionVariables.set('almacenIds', JSON.stringify(lista.map(function (x) { return x.idAlmacen; })));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo producto - listaProductos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaProductos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaProductos"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idProducto`. Texto: `codigo + nombre`. Guarda todos los ids en la variable `productoIds`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "pm.collectionVariables.set('productoIds', JSON.stringify(lista.map(function (x) { return x.idProducto; })));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/stockAlmacen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "stockAlmacen"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"almacen\": { \"idAlmacen\": {{idAlmacenStock}} },\n  \"producto\": { \"idProducto\": {{idProductoStock}} },\n  \"cantidad\": 20,\n  \"stockMinimo\": 5,\n  \"estado\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// StockAlmacen tiene clave UNICA (idAlmacen, idProducto): se busca una pareja que aun no exista.",
+                  "const base = pm.collectionVariables.get('baseUrl');",
+                  "const almacenes = JSON.parse(pm.collectionVariables.get('almacenIds') || '[]');",
+                  "const productos = JSON.parse(pm.collectionVariables.get('productoIds') || '[]');",
+                  "pm.sendRequest(base + '/url/stockAlmacen', function (err, res) {",
+                  "  const usados = new Set((err ? [] : res.json()).map(function (s) { return s.almacen.idAlmacen + '-' + s.producto.idProducto; }));",
+                  "  for (const a of almacenes) { for (const p of productos) {",
+                  "    if (!usados.has(a + '-' + p)) { pm.collectionVariables.set('idAlmacenStock', a); pm.collectionVariables.set('idProductoStock', p); return; }",
+                  "  } }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idStock', function () { pm.expect(r.idStock).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idStockCreado', r.idStock);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8091",
+      "type": "string"
+    },
+    {
+      "key": "idUbicacionAlmacen",
+      "value": "10",
+      "type": "string"
+    },
+    {
+      "key": "idTipoAlmacen",
+      "value": "13",
+      "type": "string"
+    },
+    {
+      "key": "idCategoria",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idUnidadMedida",
+      "value": "6",
+      "type": "string"
+    },
+    {
+      "key": "idTipoProveedor",
+      "value": "16",
+      "type": "string"
+    },
+    {
+      "key": "idCondicionPago",
+      "value": "19",
+      "type": "string"
+    },
+    {
+      "key": "idAlmacen",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idProveedor",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idEstadoOrden",
+      "value": "8",
+      "type": "string"
+    },
+    {
+      "key": "almacenIds",
+      "value": "[1,2,3,4,5]",
+      "type": "string"
+    },
+    {
+      "key": "productoIds",
+      "value": "[1,2,3,4,5]",
+      "type": "string"
+    },
+    {
+      "key": "idAlmacenStock",
+      "value": "4",
+      "type": "string"
+    },
+    {
+      "key": "idProductoStock",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idAlmacenCreado",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idProductoCreado",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idProveedorCreado",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idOrdenCompraCreada",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idStockCreado",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
