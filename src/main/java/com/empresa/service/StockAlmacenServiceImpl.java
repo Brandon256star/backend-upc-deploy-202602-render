@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.empresa.dto.StockAlmacenReporteDto;
 import com.empresa.entity.StockAlmacen;
 import com.empresa.repository.StockAlmacenRepository;
 
@@ -43,5 +44,15 @@ public class StockAlmacenServiceImpl implements StockAlmacenService {
     @Override
     public void eliminaStockAlmacen(int id) {
         repository.deleteById(id);
+    }
+    
+    @Override
+    public List<StockAlmacen> consultaPorDosCampos(int idAlmacen, int idProducto) {
+        return repository.consultaPorDosCampos(idAlmacen, idProducto);
+    }
+
+    @Override
+    public List<StockAlmacenReporteDto> reporteStockPorAlmacen() {
+        return repository.obtenerReporteGrafico();
     }
 }

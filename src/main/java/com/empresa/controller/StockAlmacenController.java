@@ -1,6 +1,9 @@
 package com.empresa.controller;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -11,8 +14,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.empresa.dto.StockAlmacenReporteDto;
 import com.empresa.entity.StockAlmacen;
 import com.empresa.service.StockAlmacenService;
 
@@ -55,4 +60,17 @@ public class StockAlmacenController {
         service.eliminaStockAlmacen(id);
         return ResponseEntity.ok().build();
     }
+    
+    @GetMapping("/consultaPorDosCampos")
+    public ResponseEntity<List<StockAlmacen>> consultaPorDosCampos(
+            @RequestParam(name = "idAlmacen", defaultValue = "-1") int idAlmacen,
+            @RequestParam(name = "idProducto", defaultValue = "-1") int idProducto) {
+        return ResponseEntity.ok(service.consultaPorDosCampos(idAlmacen, idProducto));
+    }
+
+    @GetMapping("/reporteGrafico")
+    public ResponseEntity<List<StockAlmacenReporteDto>> reporteGrafico() {
+        return ResponseEntity.ok(service.reporteStockPorAlmacen());
+    }
+    
 }
